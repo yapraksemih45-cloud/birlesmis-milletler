@@ -785,6 +785,58 @@ ol {
   background: rgba(216, 178, 91, 0.1);
 }
 
+.wheel-side .recent-panel {
+  order: 5;
+}
+
+.wheel-side .steps-panel {
+  order: 6;
+}
+
+.steps-panel {
+  padding: 16px 18px;
+}
+
+.steps {
+  display: grid;
+  gap: 12px;
+}
+
+.steps li {
+  display: flex;
+  gap: 11px;
+  align-items: flex-start;
+}
+
+.steps i {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 9px;
+  border: 1px solid rgba(216, 178, 91, 0.24);
+  background: rgba(216, 178, 91, 0.08);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9px;
+  font-style: normal;
+  color: var(--gold-2);
+}
+
+.steps strong {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.steps span {
+  display: block;
+  margin-top: 2px;
+  font-size: 10.5px;
+  line-height: 1.55;
+  color: var(--dim);
+}
+
 .recent-dots {
   display: flex;
   flex-wrap: wrap;
@@ -1862,7 +1914,8 @@ ol {
   }
 
   .wheel-side .pending-panel,
-  .wheel-side .recent-panel {
+  .wheel-side .recent-panel,
+  .wheel-side .steps-panel {
     grid-column: span 2;
   }
 
@@ -2011,7 +2064,8 @@ ol {
   }
 
   .wheel-side .pending-panel,
-  .wheel-side .recent-panel {
+  .wheel-side .recent-panel,
+  .wheel-side .steps-panel {
     grid-column: auto;
   }
 

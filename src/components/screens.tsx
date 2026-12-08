@@ -221,6 +221,36 @@ export function WheelScreen({
             )}
           </section>
 
+          <section className="panel steps-panel">
+            <div className="panel-head">
+              <span className="eyebrow">KURAL</span>
+              <span className="mono dim">tek sefer</span>
+            </div>
+            <ol className="steps">
+              <li>
+                <i>01</i>
+                <div>
+                  <strong>Çarkı çevir</strong>
+                  <span>Çark, henüz oynamadığın şampiyonlardan birini seçer.</span>
+                </div>
+              </li>
+              <li>
+                <i>02</i>
+                <div>
+                  <strong>Maçı oyna, sonucu yaz</strong>
+                  <span>Kazandım ya da kaybettim; oran buradan hesaplanır.</span>
+                </div>
+              </li>
+              <li>
+                <i>03</i>
+                <div>
+                  <strong>Bir daha aynı çar yok</strong>
+                  <span>Oynanan şampiyon havuzdan çıkar, kadro tamamlanana kadar sürer.</span>
+                </div>
+              </li>
+            </ol>
+          </section>
+
           <section className="panel recent-panel">
             <div className="panel-head">
               <span className="eyebrow">SON SONUÇLAR</span>

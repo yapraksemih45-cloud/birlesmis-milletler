@@ -75,7 +75,7 @@ function Shell() {
           className={`sync-btn${room ? " is-linked" : ""}`}
           onClick={() => setSyncOpen(true)}
         >
-          <SyncChipStatus status={status} />
+          {room && <SyncChipStatus status={status} />}
           <span className="sync-btn-cta">
             {room ? room : "Ortak veri"}
             <Plus size={12} className="sync-plus" />
