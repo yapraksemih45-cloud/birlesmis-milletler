@@ -2598,3 +2598,36 @@ textarea.field {
 [data-theme="light"] .glass-sheen {
   opacity: 0.42;
 }
+
+/* ---- açık tema: pembe aurorayı dengele, camı netleştir ---- */
+
+[data-theme="light"] .bg::after {
+  opacity: 0.22;
+}
+
+[data-theme="light"] .blob.b2 {
+  opacity: calc(var(--blob-opacity) * 0.32);
+}
+
+[data-theme="light"] .hero-aura {
+  opacity: 0.1;
+}
+
+[data-theme="light"] .hero {
+  background: linear-gradient(
+      140deg,
+      color-mix(in srgb, var(--accent) 11%, transparent),
+      transparent 58%
+    ),
+    var(--glass-bg);
+}
+
+[data-theme="light"] .glass-sheen {
+  opacity: 0.3;
+}
+
+[data-theme="light"] .glass {
+  border-color: rgba(255, 255, 255, 1);
+  box-shadow: 0 20px 44px -30px rgba(30, 40, 80, 0.5),
+    0 1px 0 rgba(255, 255, 255, 0.9) inset;
+}
