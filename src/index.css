@@ -695,6 +695,7 @@ ol {
 
 .mini small {
   font-size: 10px;
+  line-height: 1.45;
   color: var(--dim);
 }
 
@@ -1910,17 +1911,11 @@ ol {
   }
 
   .wheel-side {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .wheel-side .pending-panel,
-  .wheel-side .recent-panel,
-  .wheel-side .steps-panel {
-    grid-column: span 2;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .wheel-stage {
-    max-width: 360px;
+    max-width: 380px;
   }
 }
 
