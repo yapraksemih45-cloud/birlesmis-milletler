@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import {
   Home as HomeIcon,
   ListChecks,
@@ -161,6 +161,8 @@ export default function App() {
         <span className="blob b2" />
         <span className="blob b3" />
         <span className="blob b4" />
+        <span className="bg-sweep" />
+        <span className="bg-vignette" />
       </div>
       <div className="grain" aria-hidden="true" />
 
@@ -203,6 +205,11 @@ export default function App() {
       <div className="tab-fade" aria-hidden="true" />
 
       <nav className="tabbar" aria-label="Ana gezinme">
+        <span
+          className="tab-indicator"
+          aria-hidden="true"
+          style={{ "--ti": Math.max(0, TABS.findIndex((x) => x.id === tab)) } as CSSProperties}
+        />
         {TABS.map((item) => {
           const Icon = item.icon;
           return (

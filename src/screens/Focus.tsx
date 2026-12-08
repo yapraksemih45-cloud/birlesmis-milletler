@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Pause, Play, RotateCcw, Sparkles } from "lucide-react";
+import { Coffee, Pause, Play, RotateCcw, Sparkles } from "lucide-react";
 import { useApp } from "../store";
-import { CardHead, GlassCard, Ring } from "../components/ui";
+import { CardHead, GlassCard, Ring, cx } from "../components/ui";
 import { dayKey, formatDateLabel, lastDays, sum } from "../lib/utils";
 
 const PRESETS = [25, 45, 60];
@@ -17,9 +17,10 @@ export default function Focus() {
   const [preset, setPreset] = useState(25);
   const [phase, setPhase] = useState<"idle" | "running" | "paused" | "done">("idle");
   const [remaining, setRemaining] = useState(25 * 60);
+  const [breakMode, setBreakMode] = useState(false);
   const endsAtRef = useRef<number | null>(null);
 
-  const totalSeconds = preset * 60;
+  const totalSeconds = (breakMode ? 5 : preset) * 60;
 
   useEffect(() => {
     if (phase !== "running") return;
@@ -32,14 +33,14 @@ export default function Focus() {
       if (left <= 0) {
         setPhase("done");
         endsAtRef.current = null;
-        logSession(preset);
+        if (!breakMode) logSession(preset);
         navigator.vibrate?.([200, 90, 200]);
       }
     };
     tick();
     const id = window.setInterval(tick, 250);
     return () => window.clearInterval(id);
-  }, [phase, preset, logSession]);
+  }, [phase, preset, breakMode, logSession]);
 
   const start = () => {
     const seconds = phase === "paused" ? remaining : totalSeconds;
@@ -65,9 +66,17 @@ export default function Focus() {
 
   const choosePreset = (minutes: number) => {
     setPreset(minutes);
+    setBreakMode(false);
     endsAtRef.current = null;
     setRemaining(minutes * 60);
     setPhase("idle");
+  };
+
+  const startBreak = () => {
+    setBreakMode(true);
+    setRemaining(5 * 60);
+    endsAtRef.current = Date.now() + 5 * 60 * 1000;
+    setPhase("running");
   };
 
   const progress =
@@ -97,16 +106,26 @@ export default function Focus() {
 
   return (
     <>
-      <GlassCard className="focus-wrap">
+      <GlassCard
+        className={cx(
+          "focus-wrap",
+          phase === "running" && !breakMode && "is-running",
+          breakMode && "is-break",
+        )}
+      >
         <Ring value={progress} size={224} stroke={10}>
           <span className="focus-time">{mmss(phase === "done" ? totalSeconds : remaining)}</span>
           <span className="focus-label">
             {phase === "running"
-              ? "odaklan"
+              ? breakMode
+                ? "mola"
+                : "odaklan"
               : phase === "paused"
                 ? "duraklatıldı"
                 : phase === "done"
-                  ? "tamamlandı"
+                  ? breakMode
+                    ? "mola bitti"
+                    : "tamamlandı"
                   : "hazır"}
           </span>
         </Ring>
@@ -115,7 +134,7 @@ export default function Focus() {
           {PRESETS.map((minutes) => (
             <button
               key={minutes}
-              className={`preset ${preset === minutes ? "active" : ""}`}
+              className={`preset ${preset === minutes && !breakMode ? "active" : ""}`}
               onClick={() => choosePreset(minutes)}
             >
               {minutes} dk
@@ -140,9 +159,19 @@ export default function Focus() {
         </div>
 
         {phase === "done" && (
-          <p className="focus-done">
-            <Sparkles size={14} /> {preset} dakikalık oturum kaydedildi. Harika iş!
-          </p>
+          <div className="focus-done-wrap">
+            <p className="focus-done">
+              <Sparkles size={14} />{" "}
+              {breakMode
+                ? "Mola bitti. Hazır olduğunda yeni bir odak başlat."
+                : `${preset} dakikalık oturum kaydedildi. Harika iş!`}
+            </p>
+            {!breakMode && (
+              <button className="btn break-btn" onClick={startBreak}>
+                <Coffee size={16} /> 5 dk mola
+              </button>
+            )}
+          </div>
         )}
       </GlassCard>
 

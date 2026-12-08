@@ -1,4 +1,11 @@
-import { useEffect, useId, type CSSProperties, type ReactNode } from "react";
+import {
+  useEffect,
+  useId,
+  useState,
+  type CSSProperties,
+  type PointerEvent as ReactPointerEvent,
+  type ReactNode,
+} from "react";
 import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 
@@ -15,10 +22,74 @@ export function GlassCard({
   className?: string;
   style?: CSSProperties;
 }) {
+  const trackLight = (event: ReactPointerEvent<HTMLElement>) => {
+    const el = event.currentTarget;
+    const rect = el.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    el.style.setProperty(
+      "--mx",
+      `${(((event.clientX - rect.left) / rect.width) * 100).toFixed(1)}%`,
+    );
+    el.style.setProperty(
+      "--my",
+      `${(((event.clientY - rect.top) / rect.height) * 100).toFixed(1)}%`,
+    );
+  };
+
   return (
-    <section className={cx("glass", className)} style={style}>
+    <section
+      className={cx("glass", className)}
+      style={style}
+      onPointerMove={trackLight}
+    >
+      <span className="glass-sheen" aria-hidden="true" />
       {children}
     </section>
+  );
+}
+
+export function CountUp({
+  value,
+  decimals = 0,
+  suffix = "",
+  prefix = "",
+  duration = 850,
+}: {
+  value: number;
+  decimals?: number;
+  suffix?: string;
+  prefix?: string;
+  duration?: number;
+}) {
+  const [shown, setShown] = useState(0);
+
+  useEffect(() => {
+    if (typeof window === "undefined") {
+      setShown(value);
+      return;
+    }
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setShown(value);
+      return;
+    }
+    let frame = 0;
+    const start = performance.now();
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      setShown(value * eased);
+      if (t < 1) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [value, duration]);
+
+  return (
+    <>
+      {prefix}
+      {shown.toFixed(decimals)}
+      {suffix}
+    </>
   );
 }
 

@@ -11,6 +11,7 @@ import {
 import { useApp } from "../store";
 import {
   CardHead,
+  CountUp,
   EmptyState,
   GlassCard,
   Ring,
@@ -129,9 +130,16 @@ export default function Home({ onNavigate }: { onNavigate: (tab: Tab) => void })
     setHabitOpen(false);
   };
 
+  const liveHistory = editing
+    ? (state.habits.find((habit) => habit.id === editing.id)?.history ?? [])
+    : [];
+  const heatDays = lastDays(30);
+  const markCount = liveHistory.length;
+
   return (
     <>
       <GlassCard className="hero">
+        <span className="hero-aura" aria-hidden="true" />
         <div className="hero-top">
           <div style={{ minWidth: 0 }}>
             <p className="eyebrow">Bugünün özeti</p>
@@ -156,17 +164,19 @@ export default function Home({ onNavigate }: { onNavigate: (tab: Tab) => void })
         <div className="hero-stats">
           <div className="stat">
             <b>
-              {doneTasks}/{state.tasks.length}
+              <CountUp value={doneTasks} />/{state.tasks.length}
             </b>
             <span>Görev</span>
           </div>
           <div className="stat">
-            <b>{todayMinutes} dk</b>
+            <b>
+              <CountUp value={todayMinutes} /> dk
+            </b>
             <span>Odak</span>
           </div>
           <div className="stat">
             <b>
-              {habitsDone}/{state.habits.length}
+              <CountUp value={habitsDone} />/{state.habits.length}
             </b>
             <span>Alışkanlık</span>
           </div>
@@ -467,6 +477,38 @@ export default function Home({ onNavigate }: { onNavigate: (tab: Tab) => void })
               ))}
             </div>
           </div>
+          {editing && (
+            <div>
+              <div className="heat-head">
+                <span className="label">Son 30 gün</span>
+                <span className="muted">{markCount} işaret</span>
+              </div>
+              <div className="heat">
+                {heatDays.map((day) => {
+                  const done = liveHistory.includes(day.key);
+                  return (
+                    <button
+                      key={day.key}
+                      className={cx(
+                        "heat-cell",
+                        done && "on",
+                        day.isToday && "today",
+                      )}
+                      onClick={() => toggleHabit(editing.id, day.key)}
+                      aria-label={`${day.date.toLocaleDateString("tr-TR", {
+                        day: "numeric",
+                        month: "long",
+                      })}${done ? " tamam" : ""}`}
+                      aria-pressed={done}
+                    />
+                  );
+                })}
+              </div>
+              <p className="muted" style={{ margin: "8px 0 0" }}>
+                Kareye dokunarak geçmişi işaretleyebilirsin.
+              </p>
+            </div>
+          )}
         </div>
       </Sheet>
     </>

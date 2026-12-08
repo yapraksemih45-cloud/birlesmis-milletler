@@ -1939,3 +1939,662 @@ textarea.field {
     animation: none !important;
   }
 }
+
+/* =========================================================
+   2.0 — ışık, derinlik ve hareket katmanı
+   ========================================================= */
+
+:root {
+  --mx: 50%;
+  --my: -8%;
+  --sheen: rgba(255, 255, 255, 0.18);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --spring: cubic-bezier(0.34, 1.45, 0.5, 1);
+}
+
+[data-theme="light"] {
+  --sheen: rgba(255, 255, 255, 0.95);
+}
+
+/* ---- aurora arka plan + ışık süpürmesi ---- */
+
+.bg {
+  background:
+    radial-gradient(
+      130% 90% at 50% -25%,
+      color-mix(in srgb, var(--accent) 34%, transparent),
+      transparent 62%
+    ),
+    radial-gradient(
+      90% 60% at 112% 110%,
+      color-mix(in srgb, var(--accent-2) 20%, transparent),
+      transparent 70%
+    ),
+    var(--bg-base);
+}
+
+.bg::after {
+  content: "";
+  position: absolute;
+  inset: -25% -10%;
+  background:
+    radial-gradient(
+      38% 30% at 22% 24%,
+      color-mix(in srgb, var(--accent-2) 32%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(42% 32% at 84% 12%, rgba(255, 92, 171, 0.26), transparent 72%),
+    radial-gradient(
+      46% 34% at 62% 90%,
+      color-mix(in srgb, var(--accent) 30%, transparent),
+      transparent 72%
+    );
+  filter: blur(28px);
+  opacity: 0.6;
+  animation: aurora 26s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes aurora {
+  0% {
+    transform: translate3d(-2%, -1%, 0) scale(1) rotate(0deg);
+    opacity: 0.46;
+  }
+  50% {
+    transform: translate3d(3%, 2%, 0) scale(1.09) rotate(2deg);
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate3d(-1%, 4%, 0) scale(1.02) rotate(-2deg);
+    opacity: 0.56;
+  }
+}
+
+.bg-sweep {
+  position: absolute;
+  top: -60%;
+  left: -40%;
+  width: 42%;
+  height: 220%;
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.05) 34%,
+    rgba(255, 255, 255, 0.12) 50%,
+    rgba(255, 255, 255, 0.02) 64%,
+    transparent 100%
+  );
+  transform: rotate(16deg);
+  filter: blur(8px);
+  opacity: 0.7;
+  animation: sweep 19s linear infinite;
+  will-change: transform;
+}
+
+@keyframes sweep {
+  from {
+    transform: translate3d(0, 0, 0) rotate(16deg);
+  }
+  to {
+    transform: translate3d(370%, 0, 0) rotate(16deg);
+  }
+}
+
+.bg-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    122% 82% at 50% 6%,
+    transparent 42%,
+    rgba(0, 0, 0, 0.38) 100%
+  );
+}
+
+[data-theme="light"] .bg-vignette {
+  background: radial-gradient(
+    122% 82% at 50% 6%,
+    transparent 46%,
+    rgba(48, 60, 104, 0.14) 100%
+  );
+}
+
+.blob {
+  filter: blur(78px) saturate(140%);
+  animation-duration: 32s;
+}
+.blob.b2 {
+  animation-duration: 38s;
+}
+.blob.b3 {
+  animation-duration: 36s;
+}
+.blob.b4 {
+  animation-duration: 30s;
+}
+
+/* ---- cam yüzeyde imleci takip eden ışık ---- */
+
+.glass-sheen {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0.6;
+  background: radial-gradient(
+    46% 42% at var(--mx) var(--my),
+    var(--sheen),
+    transparent 70%
+  );
+  transition: opacity 0.4s ease;
+  mix-blend-mode: screen;
+}
+
+[data-theme="light"] .glass-sheen {
+  mix-blend-mode: normal;
+  opacity: 0.85;
+}
+
+.glass:hover .glass-sheen {
+  opacity: 0.95;
+}
+
+/* ---- hero: dönen prizma halesi + akan başlık ---- */
+
+.hero-aura {
+  position: absolute;
+  right: -120px;
+  top: -150px;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  z-index: -1;
+  background: conic-gradient(
+    from 0deg,
+    var(--accent),
+    var(--accent-2),
+    #ff5cab,
+    var(--accent)
+  );
+  filter: blur(44px);
+  opacity: 0.34;
+  animation: orbit 24s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes orbit {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+.hero h2 {
+  background-image: linear-gradient(
+    100deg,
+    var(--text-1) 18%,
+    color-mix(in srgb, var(--accent) 62%, var(--text-1)) 44%,
+    color-mix(in srgb, var(--accent-2) 70%, var(--text-1)) 58%,
+    var(--text-1) 82%
+  );
+  background-size: 220% 100%;
+  background-repeat: no-repeat;
+  animation: shimmer 10s ease-in-out infinite;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+@keyframes shimmer {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* ---- halkalar ---- */
+
+.ring svg {
+  overflow: visible;
+}
+
+.ring-bar {
+  filter: drop-shadow(
+    0 0 7px color-mix(in srgb, var(--accent) 45%, transparent)
+  );
+}
+
+.focus-wrap.is-running .ring-bar {
+  animation: ring-glow 2.6s ease-in-out infinite;
+}
+
+@keyframes ring-glow {
+  0%,
+  100% {
+    filter: drop-shadow(
+      0 0 6px color-mix(in srgb, var(--accent) 40%, transparent)
+    );
+  }
+  50% {
+    filter: drop-shadow(
+      0 0 18px color-mix(in srgb, var(--accent-2) 78%, transparent)
+    );
+  }
+}
+
+.focus-wrap.is-break::before {
+  background: radial-gradient(
+    120% 90% at 50% -10%,
+    color-mix(in srgb, #34d399 22%, transparent),
+    transparent 66%
+  );
+}
+
+.focus-time {
+  font-variant-numeric: tabular-nums;
+}
+
+.focus-done-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.break-btn {
+  align-self: center;
+}
+
+/* ---- içerik girişinde kademeli kart animasyonu ---- */
+
+.content > * {
+  animation: card-in 0.55s var(--ease-out) both;
+}
+.content > *:nth-child(1) {
+  animation-delay: 0.02s;
+}
+.content > *:nth-child(2) {
+  animation-delay: 0.06s;
+}
+.content > *:nth-child(3) {
+  animation-delay: 0.1s;
+}
+.content > *:nth-child(4) {
+  animation-delay: 0.14s;
+}
+.content > *:nth-child(5) {
+  animation-delay: 0.18s;
+}
+.content > *:nth-child(6) {
+  animation-delay: 0.22s;
+}
+.content > *:nth-child(7) {
+  animation-delay: 0.26s;
+}
+.content > *:nth-child(8) {
+  animation-delay: 0.3s;
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.986);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ---- alt menü: kayan cam gösterge ---- */
+
+.tabbar {
+  padding: 7px;
+}
+
+.tab-indicator {
+  position: absolute;
+  top: 7px;
+  bottom: 7px;
+  left: 7px;
+  width: calc((100% - 14px - 8px) / 5);
+  border-radius: 23px;
+  border: 1px solid var(--hairline);
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.17),
+    rgba(255, 255, 255, 0.045)
+  );
+  box-shadow: inset 0 1px 0 var(--glass-highlight),
+    0 10px 24px -16px color-mix(in srgb, var(--accent) 90%, transparent);
+  transform: translateX(calc(var(--ti, 0) * (100% + 2px)));
+  transition: transform 0.5s var(--spring);
+  pointer-events: none;
+}
+
+[data-theme="light"] .tab-indicator {
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.95),
+    rgba(255, 255, 255, 0.6)
+  );
+}
+
+.tab,
+.tab.active {
+  background: none;
+  box-shadow: none;
+}
+
+.tab {
+  transition: color 0.24s ease;
+}
+
+.tab.active::before {
+  animation: tab-glow 3.6s ease-in-out infinite;
+}
+
+@keyframes tab-glow {
+  0%,
+  100% {
+    opacity: 0.22;
+    transform: translateX(-50%) scale(0.9);
+  }
+  50% {
+    opacity: 0.5;
+    transform: translateX(-50%) scale(1.18);
+  }
+}
+
+/* ---- butonlar, ilerleme, ölçerler ---- */
+
+.btn.primary {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--accent) 94%, #fff),
+    color-mix(in srgb, var(--accent-2) 72%, var(--accent))
+  );
+  box-shadow: 0 12px 28px -14px color-mix(in srgb, var(--accent) 88%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.btn.primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 34%,
+    rgba(255, 255, 255, 0.38) 48%,
+    transparent 62%
+  );
+  transform: translateX(-130%);
+  animation: btn-sheen 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes btn-sheen {
+  0%,
+  58% {
+    transform: translateX(-130%);
+  }
+  100% {
+    transform: translateX(130%);
+  }
+}
+
+.icon-btn:hover {
+  box-shadow: inset 0 1px 0 var(--glass-highlight),
+    0 10px 26px -14px color-mix(in srgb, var(--accent) 75%, transparent);
+}
+
+.progress {
+  overflow: hidden;
+}
+
+.progress > span {
+  background: linear-gradient(
+    90deg,
+    var(--accent),
+    var(--accent-2),
+    var(--accent)
+  );
+  background-size: 200% 100%;
+  animation: flow 7s linear infinite;
+  box-shadow: 0 0 12px -2px color-mix(in srgb, var(--accent) 60%, transparent);
+}
+
+.progress.over > span {
+  background: linear-gradient(90deg, var(--danger), #ff9a6b, var(--danger));
+  background-size: 200% 100%;
+}
+
+@keyframes flow {
+  to {
+    background-position: 200% 0;
+  }
+}
+
+.rhythm-track {
+  background: linear-gradient(180deg, transparent, var(--fill));
+}
+
+.rhythm-fill {
+  transform-origin: bottom;
+  box-shadow: 0 0 16px -6px color-mix(in srgb, var(--accent) 90%, transparent);
+  animation: bar-grow 0.8s var(--ease-out) both;
+}
+
+.rhythm-day:nth-child(2) .rhythm-fill {
+  animation-delay: 0.05s;
+}
+.rhythm-day:nth-child(3) .rhythm-fill {
+  animation-delay: 0.1s;
+}
+.rhythm-day:nth-child(4) .rhythm-fill {
+  animation-delay: 0.15s;
+}
+.rhythm-day:nth-child(5) .rhythm-fill {
+  animation-delay: 0.2s;
+}
+.rhythm-day:nth-child(6) .rhythm-fill {
+  animation-delay: 0.25s;
+}
+.rhythm-day:nth-child(7) .rhythm-fill {
+  animation-delay: 0.3s;
+}
+
+@keyframes bar-grow {
+  from {
+    transform: scaleY(0.02);
+    opacity: 0;
+  }
+}
+
+.water-drop.full {
+  animation: drop-pop 0.36s var(--spring);
+}
+
+@keyframes drop-pop {
+  0% {
+    transform: scale(0.8);
+  }
+  62% {
+    transform: scale(1.14);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.quick {
+  transition: transform 0.18s var(--ease-out), background 0.25s ease,
+    border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.quick:active {
+  transform: scale(0.94);
+}
+
+.brand-mark {
+  animation: brand-glow 9s ease-in-out infinite;
+}
+
+@keyframes brand-glow {
+  0%,
+  100% {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6),
+      0 10px 24px -12px color-mix(in srgb, var(--accent) 80%, transparent);
+  }
+  50% {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8),
+      0 12px 34px -10px color-mix(in srgb, var(--accent-2) 85%, transparent);
+  }
+}
+
+.empty-icon {
+  animation: bob 5.5s ease-in-out infinite;
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+/* ---- sayfa altları: sheet girişi ---- */
+
+.sheet-backdrop {
+  background: radial-gradient(
+    120% 90% at 50% 112%,
+    rgba(4, 6, 14, 0.66),
+    rgba(4, 6, 14, 0.34)
+  );
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+  backdrop-filter: blur(10px) saturate(140%);
+}
+
+.sheet {
+  animation: sheet-up 0.48s cubic-bezier(0.22, 1.26, 0.42, 1) both;
+}
+
+@keyframes sheet-up {
+  0% {
+    transform: translateY(100%) scale(0.98);
+    opacity: 0.65;
+  }
+  66% {
+    transform: translateY(-8px) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+.sheet-handle {
+  height: 5px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--hairline-strong),
+    transparent
+  );
+}
+
+/* ---- alışkanlık ısı haritası ---- */
+
+.heat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.heat {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 5px;
+}
+
+.heat-cell {
+  aspect-ratio: 1;
+  border-radius: 8px;
+  border: 1px solid var(--hairline);
+  background: var(--fill);
+  transition: transform 0.18s var(--spring), background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.heat-cell:active {
+  transform: scale(0.86);
+}
+
+.heat-cell.on {
+  border-color: transparent;
+  background: linear-gradient(150deg, var(--accent-2), var(--accent));
+  box-shadow: 0 6px 14px -8px color-mix(in srgb, var(--accent) 90%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.heat-cell.today {
+  outline: 2px solid color-mix(in srgb, var(--text-1) 42%, transparent);
+  outline-offset: 2px;
+}
+
+/* ---- dokunma geri bildirimi ---- */
+
+.note-card {
+  transition: transform 0.28s var(--spring), box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.note-card:active {
+  transform: scale(0.975);
+}
+
+/* ---- açık temada ışık yoğunluğunu dengele ---- */
+
+[data-theme="light"] .bg {
+  background: radial-gradient(
+      130% 90% at 50% -25%,
+      color-mix(in srgb, var(--accent) 18%, transparent),
+      transparent 62%
+    ),
+    radial-gradient(
+      90% 60% at 112% 110%,
+      color-mix(in srgb, var(--accent-2) 12%, transparent),
+      transparent 70%
+    ),
+    var(--bg-base);
+}
+
+[data-theme="light"] .bg::after {
+  opacity: 0.3;
+}
+
+[data-theme="light"] .bg-sweep {
+  opacity: 0.4;
+}
+
+[data-theme="light"] .blob {
+  opacity: calc(var(--blob-opacity) * 0.62);
+}
+
+[data-theme="light"] .hero-aura {
+  opacity: 0.18;
+}
+
+[data-theme="light"] .glass-sheen {
+  opacity: 0.42;
+}
