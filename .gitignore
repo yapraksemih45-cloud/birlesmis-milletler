@@ -7,3 +7,6 @@ tsconfig.tsbuildinfo
 
 # local visual check screenshots
 shots/
+
+# wrangler local state
+.wrangler

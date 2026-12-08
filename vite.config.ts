@@ -8,6 +8,9 @@ export default defineConfig({
     allowedHosts: (process.env.__VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS ?? "")
       .split(",")
       .filter(Boolean),
+    proxy: {
+      "/api": "http://127.0.0.1:8788",
+    },
   },
   plugins: [
     react(),
@@ -15,19 +18,18 @@ export default defineConfig({
       registerType: "autoUpdate",
       includeAssets: ["icon.svg", "icons/apple-touch-icon.png"],
       manifest: {
-        name: "Prism — Yaşam Paneli",
-        short_name: "Prism",
+        name: "ONCE — Her şampiyon bir kez",
+        short_name: "ONCE",
         description:
-          "Görevler, alışkanlıklar, odak, notlar ve finans: günlük hayatın tek bir liquid glass panelde.",
+          "Çark şampiyonu seçer, her şampiyon yalnızca bir kez oynanır. Kazanma oranın telefon ve bilgisayarda ortak.",
         lang: "tr",
         dir: "ltr",
-        theme_color: "#06070d",
-        background_color: "#06070d",
+        theme_color: "#05070c",
+        background_color: "#05070c",
         display: "standalone",
-        orientation: "portrait",
         start_url: "/",
         scope: "/",
-        categories: ["productivity", "lifestyle", "utilities"],
+        categories: ["games", "utilities", "sports"],
         icons: [
           { src: "icons/icon-192.png", sizes: "192x192", type: "image/png" },
           { src: "icons/icon-512.png", sizes: "512x512", type: "image/png" },
@@ -40,9 +42,24 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ["**/*.{js,css,html,svg,png,woff2}"],
+        globPatterns: ["**/*.{js,css,html,svg,webmanifest,woff2}"],
+        globIgnores: ["champions/**"],
         navigateFallback: "/index.html",
         cleanupOutdatedCaches: true,
+        runtimeCaching: [
+          {
+            urlPattern: /\/api\//,
+            handler: "NetworkOnly",
+          },
+          {
+            urlPattern: /\/champions\/.*\.png$/,
+            handler: "CacheFirst",
+            options: {
+              cacheName: "champions",
+              expiration: { maxEntries: 220, maxAgeSeconds: 60 * 60 * 24 * 30 },
+            },
+          },
+        ],
       },
     }),
   ],
