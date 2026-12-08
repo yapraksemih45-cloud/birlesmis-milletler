@@ -26,6 +26,8 @@ const defaultSettings: Settings = {
   name: "",
   theme: "auto",
   accent: "aurora",
+  focusGoal: 120,
+  budget: 0,
 };
 
 export const ACCENTS: { id: Accent; label: string }[] = [

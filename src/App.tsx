@@ -200,6 +200,8 @@ export default function App() {
         </main>
       </div>
 
+      <div className="tab-fade" aria-hidden="true" />
+
       <nav className="tabbar" aria-label="Ana gezinme">
         {TABS.map((item) => {
           const Icon = item.icon;

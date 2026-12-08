@@ -74,6 +74,32 @@ export default function Home({ onNavigate }: { onNavigate: (tab: Tab) => void })
   const net = income - expense;
   const latestNote = [...state.notes].sort((a, b) => b.updatedAt - a.updatedAt)[0];
 
+  const focusGoal = state.settings.focusGoal || 120;
+  const rhythm = days.map((day) => {
+    const habitHits = state.habits.filter((habit) =>
+      habit.history.includes(day.key),
+    ).length;
+    const habitRatio =
+      state.habits.length > 0 ? habitHits / state.habits.length : 0;
+    const minutes = sum(
+      state.sessions
+        .filter((session) => dayKey(new Date(session.at)) === day.key)
+        .map((session) => session.minutes),
+    );
+    const focusRatio = Math.min(1, minutes / focusGoal);
+    const waterRatio = Math.min(1, (state.water[day.key] ?? 0) / 8);
+    return {
+      ...day,
+      minutes,
+      score: habitRatio * 0.5 + focusRatio * 0.3 + waterRatio * 0.2,
+    };
+  });
+  const rhythmAvg = Math.round((sum(rhythm.map((day) => day.score)) / 7) * 100);
+  const bestDay = rhythm.reduce(
+    (best, day) => (day.score > best.score ? day : best),
+    rhythm[0],
+  );
+
   const taskProgress =
     state.tasks.length > 0 ? doneTasks / state.tasks.length : 0;
   const habitProgress =
@@ -176,6 +202,40 @@ export default function Home({ onNavigate }: { onNavigate: (tab: Tab) => void })
           Su +1
         </button>
       </div>
+
+      <GlassCard>
+        <CardHead
+          label="Haftalık ritim"
+          action={
+            <span className="card-action" style={{ color: "var(--text-3)" }}>
+              ort. {rhythmAvg}%
+            </span>
+          }
+        />
+        <div className="rhythm">
+          {rhythm.map((day) => (
+            <div
+              className={cx("rhythm-day", day.isToday && "today")}
+              key={day.key}
+            >
+              <div className="rhythm-track">
+                <span
+                  className="rhythm-fill"
+                  style={{ height: `${Math.max(6, Math.round(day.score * 100))}%` }}
+                />
+              </div>
+              <b className="rhythm-val">{Math.round(day.score * 100)}%</b>
+              <span className="rhythm-label">{day.label}</span>
+            </div>
+          ))}
+        </div>
+        <p className="muted" style={{ margin: "10px 0 0" }}>
+          Alışkanlık, odak ve su bir arada.{" "}
+          {bestDay.score > 0
+            ? `En güçlü gün: ${bestDay.label}.`
+            : "İlk işaretlemeyle grafik canlanır."}
+        </p>
+      </GlassCard>
 
       <GlassCard>
         <CardHead

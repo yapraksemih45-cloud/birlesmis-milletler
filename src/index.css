@@ -880,6 +880,10 @@ textarea {
   transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+.progress.over > span {
+  background: linear-gradient(90deg, var(--danger), #ff8a5c);
+}
+
 /* ---------- focus ---------- */
 
 .focus-wrap {
@@ -1448,6 +1452,33 @@ textarea.field {
   font-variant-numeric: tabular-nums;
 }
 
+.goal-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.goal-row:last-of-type {
+  border-bottom: 0;
+  padding-bottom: 2px;
+}
+
+.goal-row label {
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+.goal-row .field {
+  flex: 0 0 auto;
+  width: 108px;
+  padding: 9px 12px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
 /* ---------- empty ---------- */
 
 .empty {
@@ -1551,6 +1582,26 @@ textarea.field {
   filter: blur(13px);
   opacity: 0.35;
   z-index: -1;
+}
+
+.tab-fade {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 30;
+  width: min(540px, 100%);
+  height: calc(112px + env(safe-area-inset-bottom));
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--bg-base) 88%, transparent) 0%,
+    color-mix(in srgb, var(--bg-base) 74%, transparent) 38%,
+    color-mix(in srgb, var(--bg-base) 34%, transparent) 68%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(to top, #000 58%, transparent 100%);
+  mask-image: linear-gradient(to top, #000 58%, transparent 100%);
 }
 
 /* ---------- sheet ---------- */
@@ -1694,6 +1745,70 @@ textarea.field {
   backdrop-filter: blur(26px) saturate(180%);
   box-shadow: 0 16px 40px -18px #000;
   animation: rise 0.3s ease both;
+}
+
+/* ---------- weekly rhythm ---------- */
+
+.rhythm {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.rhythm-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.rhythm-track {
+  width: 100%;
+  height: 64px;
+  padding: 3px;
+  border-radius: 11px;
+  border: 1px solid var(--hairline);
+  background: var(--fill);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.rhythm-fill {
+  display: block;
+  width: 100%;
+  border-radius: 8px;
+  background: linear-gradient(180deg, var(--accent-2), var(--accent));
+  opacity: 0.7;
+  transition: height 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rhythm-day.today .rhythm-track {
+  border-color: color-mix(in srgb, var(--accent) 60%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.rhythm-day.today .rhythm-fill {
+  opacity: 1;
+}
+
+.rhythm-val {
+  font-size: 9.5px;
+  font-weight: 600;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.rhythm-label {
+  font-size: 9.5px;
+  color: var(--text-3);
+  letter-spacing: 0.01em;
+}
+
+.rhythm-day.today .rhythm-val,
+.rhythm-day.today .rhythm-label {
+  color: var(--text-1);
 }
 
 /* ---------- extra layout utilities ---------- */

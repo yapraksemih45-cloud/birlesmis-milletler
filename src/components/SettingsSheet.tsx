@@ -141,6 +141,51 @@ export default function SettingsSheet({
       </div>
 
       <div className="settings-block">
+        <span className="label" style={{ marginLeft: 0 }}>
+          Hedefler
+        </span>
+        <div className="goal-row">
+          <label htmlFor="focus-goal">Günlük odak (dk)</label>
+          <input
+            id="focus-goal"
+            className="field"
+            inputMode="numeric"
+            value={state.settings.focusGoal || ""}
+            placeholder="120"
+            onChange={(event) =>
+              updateSettings({
+                focusGoal: Math.min(
+                  600,
+                  Number(event.target.value.replace(/\D/g, "")) || 0,
+                ),
+              })
+            }
+          />
+        </div>
+        <div className="goal-row">
+          <label htmlFor="monthly-budget">Aylık bütçe (₺)</label>
+          <input
+            id="monthly-budget"
+            className="field"
+            inputMode="numeric"
+            value={state.settings.budget || ""}
+            placeholder="0"
+            onChange={(event) =>
+              updateSettings({
+                budget: Math.min(
+                  10000000,
+                  Number(event.target.value.replace(/\D/g, "")) || 0,
+                ),
+              })
+            }
+          />
+        </div>
+        <p className="muted" style={{ margin: "8px 0 0" }}>
+          Boş bırakırsan bu hedefler kapalı kalır.
+        </p>
+      </div>
+
+      <div className="settings-block">
         <div className="settings-row">
           <div>
             <strong>Ana ekrana ekle</strong>

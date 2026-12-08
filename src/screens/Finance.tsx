@@ -28,8 +28,11 @@ const EXPENSE_CATEGORIES = [
 const INCOME_CATEGORIES = ["Maaş", "Freelance", "Satış", "Diğer"];
 
 export default function Finance() {
-  const { state, today, addTransaction, deleteTransaction } = useApp();
+  const { state, today, addTransaction, deleteTransaction, updateSettings } =
+    useApp();
   const [open, setOpen] = useState(false);
+  const [budgetOpen, setBudgetOpen] = useState(false);
+  const [budgetInput, setBudgetInput] = useState("");
   const [type, setType] = useState<"income" | "expense">("expense");
   const [amount, setAmount] = useState("");
   const [category, setCategory] = useState("Market");
@@ -59,6 +62,14 @@ export default function Finance() {
   );
   const net = income - expense;
 
+  const budget = state.settings.budget;
+  const budgetRatio = budget > 0 ? expense / budget : 0;
+  const budgetLeft = budget - expense;
+  const now = new Date();
+  const daysInMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+  const daysLeft = daysInMonth - now.getDate() + 1;
+  const dailyAllowance = daysLeft > 0 ? budgetLeft / daysLeft : budgetLeft;
+
   const categories = useMemo(() => {
     const totals = new Map<string, number>();
     monthTxs
@@ -70,6 +81,14 @@ export default function Finance() {
     const max = list[0]?.[1] ?? 1;
     return list.map(([name, total]) => ({ name, total, ratio: total / max }));
   }, [monthTxs]);
+
+  const saveBudget = () => {
+    const value = Number(budgetInput.replace(",", "."));
+    updateSettings({
+      budget: Number.isFinite(value) && value > 0 ? Math.round(value) : 0,
+    });
+    setBudgetOpen(false);
+  };
 
   const switchType = (next: "income" | "expense") => {
     setType(next);
@@ -118,6 +137,48 @@ export default function Finance() {
       <button className="btn primary block" onClick={() => setOpen(true)}>
         <Plus size={17} /> İşlem ekle
       </button>
+
+      <GlassCard>
+        <CardHead
+          label="Aylık bütçe"
+          action={
+            <button
+              className="card-action"
+              onClick={() => {
+                setBudgetInput(budget > 0 ? String(budget) : "");
+                setBudgetOpen(true);
+              }}
+            >
+              {budget > 0 ? "Düzenle" : "Belirle"}
+            </button>
+          }
+        />
+        {budget > 0 ? (
+          <>
+            <div className="kv" style={{ marginBottom: 7 }}>
+              <span>
+                {formatMoney(expense)} / {formatMoney(budget)}
+              </span>
+              <b>{Math.round(budgetRatio * 100)}%</b>
+            </div>
+            <div className={cx("progress", budgetRatio >= 1 && "over")}>
+              <span style={{ width: `${Math.min(100, budgetRatio * 100)}%` }} />
+            </div>
+            <p className="muted" style={{ margin: "9px 0 0" }}>
+              {budgetRatio >= 1
+                ? `Bütçe aşıldı · ${formatMoney(Math.abs(budgetLeft))} fazla`
+                : `${formatMoney(budgetLeft)} kaldı · günde ${formatMoney(
+                    Math.max(0, dailyAllowance),
+                  )} pay`}
+            </p>
+          </>
+        ) : (
+          <p className="muted" style={{ margin: 0 }}>
+            Aylık gider hedefi belirle; kalan günlere göre günlük harcama payını
+            gör.
+          </p>
+        )}
+      </GlassCard>
 
       {categories.length > 0 && (
         <GlassCard>
@@ -181,6 +242,42 @@ export default function Finance() {
           </div>
         )}
       </GlassCard>
+
+      <Sheet
+        open={budgetOpen}
+        onClose={() => setBudgetOpen(false)}
+        title="Aylık bütçe"
+        subtitle="Bu ay için toplam gider hedefin."
+        footer={
+          <>
+            <button className="btn" onClick={() => setBudgetOpen(false)}>
+              Vazgeç
+            </button>
+            <button className="btn primary" onClick={saveBudget}>
+              Kaydet
+            </button>
+          </>
+        }
+      >
+        <div className="form-stack">
+          <div>
+            <label className="label" htmlFor="budget-amount">
+              Bütçe (₺)
+            </label>
+            <input
+              id="budget-amount"
+              className="field"
+              inputMode="decimal"
+              value={budgetInput}
+              onChange={(event) => setBudgetInput(event.target.value)}
+              placeholder="Örn. 15000"
+            />
+          </div>
+          <p className="muted" style={{ margin: 0 }}>
+            Boş bırakıp kaydedersen hedef kaldırılır.
+          </p>
+        </div>
+      </Sheet>
 
       <Sheet
         open={open}

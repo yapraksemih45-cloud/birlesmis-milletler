@@ -46,6 +46,8 @@ export interface Settings {
   name: string;
   theme: ThemeMode;
   accent: Accent;
+  focusGoal: number;
+  budget: number;
 }
 
 export interface AppState {

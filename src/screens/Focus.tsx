@@ -82,6 +82,7 @@ export default function Focus() {
       .filter((session) => dayKey(new Date(session.at)) === dayKey())
       .map((session) => session.minutes),
   );
+  const goal = state.settings.focusGoal || 120;
   const week = useMemo(() => lastDays(7), []);
   const weekData = week.map((day) => ({
     ...day,
@@ -148,8 +149,19 @@ export default function Focus() {
       <div className="grid-2">
         <GlassCard className="mini-card">
           <p className="eyebrow" style={{ marginBottom: 6 }}>Bugün</p>
-          <p className="metric">{todayMinutes} <small>dk</small></p>
-          <p className="muted">odak süresi</p>
+          <p className="metric">
+            {todayMinutes} <small>/ {goal} dk</small>
+          </p>
+          <div className="progress" style={{ margin: "9px 0 7px" }}>
+            <span
+              style={{ width: `${Math.min(100, (todayMinutes / goal) * 100)}%` }}
+            />
+          </div>
+          <p className="muted">
+            {todayMinutes >= goal
+              ? "Günlük hedef tamam 🎉"
+              : `${goal - todayMinutes} dk kaldı`}
+          </p>
         </GlassCard>
         <GlassCard className="mini-card">
           <p className="eyebrow" style={{ marginBottom: 6 }}>Bu hafta</p>
