@@ -53,28 +53,28 @@
 [data-theme="light"] {
   color-scheme: light;
   --bg-base: #e9edf7;
-  --text-1: #0c1226;
-  --text-2: rgba(16, 24, 48, 0.64);
-  --text-3: rgba(16, 24, 48, 0.42);
+  --text-1: #0a1022;
+  --text-2: rgba(16, 24, 48, 0.72);
+  --text-3: rgba(16, 24, 48, 0.52);
   --glass-bg: linear-gradient(
     150deg,
-    rgba(255, 255, 255, 0.78),
-    rgba(255, 255, 255, 0.42) 46%,
-    rgba(255, 255, 255, 0.62)
+    rgba(255, 255, 255, 0.88),
+    rgba(255, 255, 255, 0.52) 46%,
+    rgba(255, 255, 255, 0.7)
   );
   --glass-bg-strong: linear-gradient(
     150deg,
-    rgba(255, 255, 255, 0.94),
-    rgba(255, 255, 255, 0.72)
+    rgba(255, 255, 255, 0.97),
+    rgba(255, 255, 255, 0.8)
   );
-  --glass-border: rgba(255, 255, 255, 0.92);
-  --glass-highlight: rgba(255, 255, 255, 0.98);
-  --hairline: rgba(14, 22, 46, 0.09);
-  --hairline-strong: rgba(14, 22, 46, 0.2);
-  --fill: rgba(255, 255, 255, 0.5);
-  --fill-strong: rgba(255, 255, 255, 0.78);
-  --shadow: 0 24px 50px -30px rgba(30, 40, 80, 0.45);
-  --blob-opacity: 0.5;
+  --glass-border: rgba(255, 255, 255, 1);
+  --glass-highlight: rgba(255, 255, 255, 1);
+  --hairline: rgba(14, 22, 46, 0.13);
+  --hairline-strong: rgba(14, 22, 46, 0.26);
+  --fill: rgba(255, 255, 255, 0.55);
+  --fill-strong: rgba(255, 255, 255, 0.85);
+  --shadow: 0 22px 48px -30px rgba(30, 40, 80, 0.55);
+  --blob-opacity: 0.42;
   --grain-opacity: 0.03;
 }
 
@@ -441,10 +441,11 @@ textarea {
 
 .card-label {
   font-size: 10.5px;
-  font-weight: 600;
+  font-weight: 650;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--text-3);
+  color: var(--text-2);
+  opacity: 0.85;
 }
 
 .card-action {
@@ -754,21 +755,24 @@ textarea {
 
 /* ---------- habits ---------- */
 
-.habit-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 9px 0;
+.habit-item {
+  padding: 10px 0;
   border-bottom: 1px solid var(--hairline);
 }
 
-.habit-row:last-child {
+.habit-item:last-child {
   border-bottom: 0;
   padding-bottom: 0;
 }
 
-.habit-row:first-child {
+.habit-item:first-child {
   padding-top: 0;
+}
+
+.habit-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .habit-emoji {
@@ -808,43 +812,55 @@ textarea {
   gap: 3px;
 }
 
-.dots {
-  display: flex;
-  gap: 4px;
-  flex: 0 0 auto;
+.habit-week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  margin-top: 9px;
 }
 
-.dot {
-  width: 24px;
-  height: 26px;
-  border-radius: 8px;
+.day-pill {
+  height: 32px;
+  border-radius: 9px;
   border: 1px solid var(--hairline);
   background: var(--fill);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
+  display: grid;
+  place-items: center;
+  gap: 0;
   color: var(--text-3);
-  font-size: 8px;
+  font-size: 10px;
   font-weight: 600;
-  transition: background 0.25s ease, color 0.25s ease, transform 0.18s ease;
+  letter-spacing: 0.03em;
+  transition: background 0.25s ease, color 0.25s ease, transform 0.18s ease,
+    border-color 0.25s ease;
 }
 
-.dot:active {
-  transform: scale(0.9);
+.day-pill:active {
+  transform: scale(0.94);
 }
 
-.dot.done {
+.day-pill.done {
   color: #fff;
   border-color: transparent;
   background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  box-shadow: 0 4px 12px -6px var(--accent);
+  box-shadow: 0 4px 12px -7px var(--accent);
 }
 
-.dot.today {
-  outline: 1.5px solid color-mix(in srgb, var(--accent) 55%, transparent);
-  outline-offset: 1px;
+.day-pill.today {
+  border-color: color-mix(in srgb, var(--accent) 60%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent);
+}
+
+.day-pill.done.today {
+  border-color: transparent;
+}
+
+.habit-count {
+  flex: 0 0 auto;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
 }
 
 /* ---------- progress and bars ---------- */
@@ -978,9 +994,18 @@ textarea {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   height: 100%;
   justify-content: flex-end;
+}
+
+.week-bar em {
+  font-style: normal;
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+  min-height: 11px;
 }
 
 .week-bar i {
@@ -994,10 +1019,26 @@ textarea {
   transition: height 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+.week-bar.today i {
+  opacity: 1;
+  box-shadow: 0 6px 16px -8px var(--accent);
+}
+
 .week-bar span {
   font-size: 9px;
   color: var(--text-3);
   letter-spacing: 0.04em;
+}
+
+.week-bar.today span {
+  color: color-mix(in srgb, var(--accent) 62%, var(--text-1));
+  font-weight: 650;
+}
+
+.week-empty {
+  margin: 0;
+  padding: 10px 0 2px;
+  text-align: center;
 }
 
 .session-row {
@@ -1048,7 +1089,7 @@ textarea {
   margin-bottom: 10px;
   width: 100%;
   text-align: left;
-  padding: 14px;
+  padding: 14px 14px 14px 16px;
   border-radius: 20px;
   border: 1px solid var(--glass-border);
   background: linear-gradient(
@@ -1070,6 +1111,22 @@ textarea {
   transform: scale(0.98);
 }
 
+.note-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 16px;
+  bottom: 16px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: linear-gradient(
+    180deg,
+    var(--tint, var(--accent)),
+    color-mix(in srgb, var(--tint, var(--accent)) 15%, transparent)
+  );
+  opacity: 0.9;
+}
+
 .note-card h3 {
   margin: 0 0 5px;
   font-size: 14px;
@@ -1082,8 +1139,8 @@ textarea {
 
 .note-card p {
   margin: 0;
-  font-size: 11.5px;
-  line-height: 1.5;
+  font-size: 12px;
+  line-height: 1.55;
   color: var(--text-2);
   display: -webkit-box;
   -webkit-line-clamp: 5;
@@ -1457,8 +1514,8 @@ textarea.field {
   gap: 3px;
   padding: 8px 2px 7px;
   border-radius: 23px;
-  color: var(--text-3);
-  font-size: 9.5px;
+  color: color-mix(in srgb, var(--text-2) 55%, var(--text-3));
+  font-size: 10px;
   font-weight: 550;
   letter-spacing: 0.015em;
   transition: color 0.22s ease, background 0.28s ease;

@@ -4,3 +4,6 @@ dist
 *.local
 .devserver.pid
 tsconfig.tsbuildinfo
+
+# local visual check screenshots
+shots/

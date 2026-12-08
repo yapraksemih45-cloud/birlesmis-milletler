@@ -195,38 +195,50 @@ export default function Home({ onNavigate }: { onNavigate: (tab: Tab) => void })
         ) : (
           <div>
             {state.habits.map((habit) => {
-              const days_streak = streak(habit.history);
+              const habitStreak = streak(habit.history);
+              const weekDone = days.filter((day) =>
+                habit.history.includes(day.key),
+              ).length;
               return (
-                <div className="habit-row" key={habit.id}>
-                  <button
-                    className="habit-emoji"
-                    onClick={() => openHabitEditor(habit)}
-                    aria-label={`${habit.name} alışkanlığını düzenle`}
-                  >
-                    {habit.emoji}
-                  </button>
-                  <button
-                    className="habit-info"
-                    onClick={() => openHabitEditor(habit)}
-                  >
-                    <span className="habit-name">{habit.name}</span>
-                    <span className="habit-meta">
-                      <Flame size={10} />
-                      {days_streak > 0 ? `${days_streak} günlük seri` : "Bugün başla"}
-                    </span>
-                  </button>
-                  <div className="dots">
+                <div className="habit-item" key={habit.id}>
+                  <div className="habit-row">
+                    <button
+                      className="habit-emoji"
+                      onClick={() => openHabitEditor(habit)}
+                      aria-label={`${habit.name} alışkanlığını düzenle`}
+                    >
+                      {habit.emoji}
+                    </button>
+                    <button
+                      className="habit-info"
+                      onClick={() => openHabitEditor(habit)}
+                    >
+                      <span className="habit-name">{habit.name}</span>
+                      <span className="habit-meta">
+                        <Flame size={10} />
+                        {habitStreak > 0
+                          ? `${habitStreak} günlük seri`
+                          : "Bugün başla"}
+                      </span>
+                    </button>
+                    <span className="habit-count">{weekDone}/7</span>
+                  </div>
+                  <div className="habit-week">
                     {days.map((day) => {
                       const done = habit.history.includes(day.key);
                       return (
                         <button
                           key={day.key}
-                          className={cx("dot", done && "done", day.isToday && "today")}
+                          className={cx(
+                            "day-pill",
+                            done && "done",
+                            day.isToday && "today",
+                          )}
                           onClick={() => toggleHabit(habit.id, day.key)}
                           aria-label={`${habit.name} · ${day.label}${done ? " tamam" : ""}`}
                           aria-pressed={done}
                         >
-                          {done ? "✓" : day.label[0]}
+                          {day.label}
                         </button>
                       );
                     })}

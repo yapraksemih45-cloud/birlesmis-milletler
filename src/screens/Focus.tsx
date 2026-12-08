@@ -159,18 +159,31 @@ export default function Focus() {
       </div>
 
       <GlassCard>
-        <CardHead label="Son 7 gün" />
-        <div className="week-bars">
-          {weekData.map((day) => (
-            <div className="week-bar" key={day.key}>
-              <i
-                style={{ height: `${Math.max(4, (day.minutes / weekMax) * 100)}%` }}
-                title={`${day.minutes} dakika`}
-              />
-              <span>{day.label}</span>
-            </div>
-          ))}
-        </div>
+        <CardHead
+          label="Son 7 gün"
+          action={<span className="card-action">{weekTotal} dk</span>}
+        />
+        {weekTotal === 0 ? (
+          <p className="muted week-empty">
+            Bu hafta henüz oturum yok. İlk odak seansını başlat.
+          </p>
+        ) : (
+          <div className="week-bars">
+            {weekData.map((day) => (
+              <div
+                className={`week-bar ${day.isToday ? "today" : ""}`}
+                key={day.key}
+              >
+                <em>{day.minutes > 0 ? day.minutes : ""}</em>
+                <i
+                  style={{ height: `${Math.max(4, (day.minutes / weekMax) * 100)}%` }}
+                  title={`${day.minutes} dakika`}
+                />
+                <span>{day.label}</span>
+              </div>
+            ))}
+          </div>
+        )}
       </GlassCard>
 
       <GlassCard>
